@@ -1,0 +1,12 @@
+# System requirement: ffmpeg must be installed and on PATH (https://ffmpeg.org)
+torch>=2.1
+transkun>=2.0
+moduleconf
+soxr
+numpy
+opencv-python
+pillow
+pretty_midi
+mido
+gradio>=4.0
+# optional fallback engine:  pip install --no-deps basic-pitch onnxruntime librosa resampy
