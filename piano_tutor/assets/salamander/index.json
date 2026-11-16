@@ -1,0 +1,2015 @@
+{
+ "sample_rate": 48000,
+ "notes": [
+  {
+   "center": 21,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": 10,
+   "file": "n21_v1.ogg",
+   "seconds": 21.06
+  },
+  {
+   "center": 21,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": 10,
+   "file": "n21_v4.ogg",
+   "seconds": 24.39
+  },
+  {
+   "center": 21,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": 10,
+   "file": "n21_v7.ogg",
+   "seconds": 25.48
+  },
+  {
+   "center": 21,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": 10,
+   "file": "n21_v9.ogg",
+   "seconds": 24.67
+  },
+  {
+   "center": 21,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": 10,
+   "file": "n21_v11.ogg",
+   "seconds": 24.78
+  },
+  {
+   "center": 21,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": 10,
+   "file": "n21_v13.ogg",
+   "seconds": 25.16
+  },
+  {
+   "center": 21,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": 10,
+   "file": "n21_v14.ogg",
+   "seconds": 24.37
+  },
+  {
+   "center": 21,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": 10,
+   "file": "n21_v16.ogg",
+   "seconds": 24.86
+  },
+  {
+   "center": 24,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": 13,
+   "file": "n24_v1.ogg",
+   "seconds": 23.71
+  },
+  {
+   "center": 24,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": 13,
+   "file": "n24_v4.ogg",
+   "seconds": 22.98
+  },
+  {
+   "center": 24,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": 13,
+   "file": "n24_v7.ogg",
+   "seconds": 23.37
+  },
+  {
+   "center": 24,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": 13,
+   "file": "n24_v9.ogg",
+   "seconds": 22.88
+  },
+  {
+   "center": 24,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": 13,
+   "file": "n24_v11.ogg",
+   "seconds": 23.05
+  },
+  {
+   "center": 24,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": 13,
+   "file": "n24_v13.ogg",
+   "seconds": 22.64
+  },
+  {
+   "center": 24,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": 13,
+   "file": "n24_v14.ogg",
+   "seconds": 22.96
+  },
+  {
+   "center": 24,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": 13,
+   "file": "n24_v16.ogg",
+   "seconds": 23.13
+  },
+  {
+   "center": 27,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": 11,
+   "file": "n27_v1.ogg",
+   "seconds": 19.05
+  },
+  {
+   "center": 27,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": 11,
+   "file": "n27_v4.ogg",
+   "seconds": 21.91
+  },
+  {
+   "center": 27,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": 11,
+   "file": "n27_v7.ogg",
+   "seconds": 23.59
+  },
+  {
+   "center": 27,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": 11,
+   "file": "n27_v9.ogg",
+   "seconds": 23.92
+  },
+  {
+   "center": 27,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": 11,
+   "file": "n27_v11.ogg",
+   "seconds": 23.66
+  },
+  {
+   "center": 27,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": 11,
+   "file": "n27_v13.ogg",
+   "seconds": 23.56
+  },
+  {
+   "center": 27,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": 11,
+   "file": "n27_v14.ogg",
+   "seconds": 23.69
+  },
+  {
+   "center": 27,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": 11,
+   "file": "n27_v16.ogg",
+   "seconds": 23.68
+  },
+  {
+   "center": 30,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -3,
+   "file": "n30_v1.ogg",
+   "seconds": 16.7
+  },
+  {
+   "center": 30,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -3,
+   "file": "n30_v4.ogg",
+   "seconds": 23.04
+  },
+  {
+   "center": 30,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -3,
+   "file": "n30_v7.ogg",
+   "seconds": 23.09
+  },
+  {
+   "center": 30,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -3,
+   "file": "n30_v9.ogg",
+   "seconds": 23.1
+  },
+  {
+   "center": 30,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -3,
+   "file": "n30_v11.ogg",
+   "seconds": 23.13
+  },
+  {
+   "center": 30,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -3,
+   "file": "n30_v13.ogg",
+   "seconds": 22.86
+  },
+  {
+   "center": 30,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -3,
+   "file": "n30_v14.ogg",
+   "seconds": 22.87
+  },
+  {
+   "center": 30,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -3,
+   "file": "n30_v16.ogg",
+   "seconds": 22.9
+  },
+  {
+   "center": 33,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -9,
+   "file": "n33_v1.ogg",
+   "seconds": 20.17
+  },
+  {
+   "center": 33,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -9,
+   "file": "n33_v4.ogg",
+   "seconds": 19.66
+  },
+  {
+   "center": 33,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -9,
+   "file": "n33_v7.ogg",
+   "seconds": 23.04
+  },
+  {
+   "center": 33,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -9,
+   "file": "n33_v9.ogg",
+   "seconds": 23.09
+  },
+  {
+   "center": 33,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -9,
+   "file": "n33_v11.ogg",
+   "seconds": 23.2
+  },
+  {
+   "center": 33,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -9,
+   "file": "n33_v13.ogg",
+   "seconds": 23.2
+  },
+  {
+   "center": 33,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -9,
+   "file": "n33_v14.ogg",
+   "seconds": 23.02
+  },
+  {
+   "center": 33,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -9,
+   "file": "n33_v16.ogg",
+   "seconds": 23.11
+  },
+  {
+   "center": 36,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -9,
+   "file": "n36_v1.ogg",
+   "seconds": 18.63
+  },
+  {
+   "center": 36,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -9,
+   "file": "n36_v4.ogg",
+   "seconds": 19.57
+  },
+  {
+   "center": 36,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -9,
+   "file": "n36_v7.ogg",
+   "seconds": 22.04
+  },
+  {
+   "center": 36,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -9,
+   "file": "n36_v9.ogg",
+   "seconds": 22.04
+  },
+  {
+   "center": 36,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -9,
+   "file": "n36_v11.ogg",
+   "seconds": 21.88
+  },
+  {
+   "center": 36,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -9,
+   "file": "n36_v13.ogg",
+   "seconds": 21.75
+  },
+  {
+   "center": 36,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -9,
+   "file": "n36_v14.ogg",
+   "seconds": 21.83
+  },
+  {
+   "center": 36,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -9,
+   "file": "n36_v16.ogg",
+   "seconds": 21.79
+  },
+  {
+   "center": 39,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -11,
+   "file": "n39_v1.ogg",
+   "seconds": 18.92
+  },
+  {
+   "center": 39,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -11,
+   "file": "n39_v4.ogg",
+   "seconds": 22.08
+  },
+  {
+   "center": 39,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -11,
+   "file": "n39_v7.ogg",
+   "seconds": 22.09
+  },
+  {
+   "center": 39,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -11,
+   "file": "n39_v9.ogg",
+   "seconds": 21.9
+  },
+  {
+   "center": 39,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -11,
+   "file": "n39_v11.ogg",
+   "seconds": 21.8
+  },
+  {
+   "center": 39,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -11,
+   "file": "n39_v13.ogg",
+   "seconds": 21.79
+  },
+  {
+   "center": 39,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -11,
+   "file": "n39_v14.ogg",
+   "seconds": 21.79
+  },
+  {
+   "center": 39,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -11,
+   "file": "n39_v16.ogg",
+   "seconds": 21.94
+  },
+  {
+   "center": 42,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -7,
+   "file": "n42_v1.ogg",
+   "seconds": 17.35
+  },
+  {
+   "center": 42,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -7,
+   "file": "n42_v4.ogg",
+   "seconds": 19.46
+  },
+  {
+   "center": 42,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -7,
+   "file": "n42_v7.ogg",
+   "seconds": 20.17
+  },
+  {
+   "center": 42,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -7,
+   "file": "n42_v9.ogg",
+   "seconds": 20.32
+  },
+  {
+   "center": 42,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -7,
+   "file": "n42_v11.ogg",
+   "seconds": 20.41
+  },
+  {
+   "center": 42,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -7,
+   "file": "n42_v13.ogg",
+   "seconds": 20.42
+  },
+  {
+   "center": 42,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -7,
+   "file": "n42_v14.ogg",
+   "seconds": 20.28
+  },
+  {
+   "center": 42,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -7,
+   "file": "n42_v16.ogg",
+   "seconds": 20.55
+  },
+  {
+   "center": 45,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -4,
+   "file": "n45_v1.ogg",
+   "seconds": 16.09
+  },
+  {
+   "center": 45,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -4,
+   "file": "n45_v4.ogg",
+   "seconds": 16.19
+  },
+  {
+   "center": 45,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -4,
+   "file": "n45_v7.ogg",
+   "seconds": 15.95
+  },
+  {
+   "center": 45,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -4,
+   "file": "n45_v9.ogg",
+   "seconds": 16.19
+  },
+  {
+   "center": 45,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -4,
+   "file": "n45_v11.ogg",
+   "seconds": 15.82
+  },
+  {
+   "center": 45,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -4,
+   "file": "n45_v13.ogg",
+   "seconds": 16.21
+  },
+  {
+   "center": 45,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -4,
+   "file": "n45_v14.ogg",
+   "seconds": 15.86
+  },
+  {
+   "center": 45,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -4,
+   "file": "n45_v16.ogg",
+   "seconds": 16.25
+  },
+  {
+   "center": 48,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": 0,
+   "file": "n48_v1.ogg",
+   "seconds": 15.85
+  },
+  {
+   "center": 48,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": 0,
+   "file": "n48_v4.ogg",
+   "seconds": 15.69
+  },
+  {
+   "center": 48,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": 0,
+   "file": "n48_v7.ogg",
+   "seconds": 15.78
+  },
+  {
+   "center": 48,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": 0,
+   "file": "n48_v9.ogg",
+   "seconds": 15.9
+  },
+  {
+   "center": 48,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": 0,
+   "file": "n48_v11.ogg",
+   "seconds": 15.72
+  },
+  {
+   "center": 48,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": 0,
+   "file": "n48_v13.ogg",
+   "seconds": 15.95
+  },
+  {
+   "center": 48,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": 0,
+   "file": "n48_v14.ogg",
+   "seconds": 15.7
+  },
+  {
+   "center": 48,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": 0,
+   "file": "n48_v16.ogg",
+   "seconds": 15.84
+  },
+  {
+   "center": 51,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -6,
+   "file": "n51_v1.ogg",
+   "seconds": 13.12
+  },
+  {
+   "center": 51,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -6,
+   "file": "n51_v4.ogg",
+   "seconds": 15.8
+  },
+  {
+   "center": 51,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -6,
+   "file": "n51_v7.ogg",
+   "seconds": 15.64
+  },
+  {
+   "center": 51,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -6,
+   "file": "n51_v9.ogg",
+   "seconds": 15.65
+  },
+  {
+   "center": 51,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -6,
+   "file": "n51_v11.ogg",
+   "seconds": 15.99
+  },
+  {
+   "center": 51,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -6,
+   "file": "n51_v13.ogg",
+   "seconds": 15.45
+  },
+  {
+   "center": 51,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -6,
+   "file": "n51_v14.ogg",
+   "seconds": 16.2
+  },
+  {
+   "center": 51,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -6,
+   "file": "n51_v16.ogg",
+   "seconds": 15.6
+  },
+  {
+   "center": 54,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -3,
+   "file": "n54_v1.ogg",
+   "seconds": 15.5
+  },
+  {
+   "center": 54,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -3,
+   "file": "n54_v4.ogg",
+   "seconds": 16.04
+  },
+  {
+   "center": 54,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -3,
+   "file": "n54_v7.ogg",
+   "seconds": 15.97
+  },
+  {
+   "center": 54,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -3,
+   "file": "n54_v9.ogg",
+   "seconds": 16.03
+  },
+  {
+   "center": 54,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -3,
+   "file": "n54_v11.ogg",
+   "seconds": 15.71
+  },
+  {
+   "center": 54,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -3,
+   "file": "n54_v13.ogg",
+   "seconds": 15.88
+  },
+  {
+   "center": 54,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -3,
+   "file": "n54_v14.ogg",
+   "seconds": 15.65
+  },
+  {
+   "center": 54,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -3,
+   "file": "n54_v16.ogg",
+   "seconds": 14.97
+  },
+  {
+   "center": 57,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -3,
+   "file": "n57_v1.ogg",
+   "seconds": 13.02
+  },
+  {
+   "center": 57,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -3,
+   "file": "n57_v4.ogg",
+   "seconds": 15.58
+  },
+  {
+   "center": 57,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -3,
+   "file": "n57_v7.ogg",
+   "seconds": 15.86
+  },
+  {
+   "center": 57,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -3,
+   "file": "n57_v9.ogg",
+   "seconds": 15.59
+  },
+  {
+   "center": 57,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -3,
+   "file": "n57_v11.ogg",
+   "seconds": 15.21
+  },
+  {
+   "center": 57,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -3,
+   "file": "n57_v13.ogg",
+   "seconds": 15.19
+  },
+  {
+   "center": 57,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -3,
+   "file": "n57_v14.ogg",
+   "seconds": 15.1
+  },
+  {
+   "center": 57,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -3,
+   "file": "n57_v16.ogg",
+   "seconds": 15.53
+  },
+  {
+   "center": 60,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -6,
+   "file": "n60_v1.ogg",
+   "seconds": 12.05
+  },
+  {
+   "center": 60,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -6,
+   "file": "n60_v4.ogg",
+   "seconds": 15.64
+  },
+  {
+   "center": 60,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -6,
+   "file": "n60_v7.ogg",
+   "seconds": 15.47
+  },
+  {
+   "center": 60,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -6,
+   "file": "n60_v9.ogg",
+   "seconds": 15.66
+  },
+  {
+   "center": 60,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -6,
+   "file": "n60_v11.ogg",
+   "seconds": 15.95
+  },
+  {
+   "center": 60,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -6,
+   "file": "n60_v13.ogg",
+   "seconds": 15.2
+  },
+  {
+   "center": 60,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -6,
+   "file": "n60_v14.ogg",
+   "seconds": 15.25
+  },
+  {
+   "center": 60,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -6,
+   "file": "n60_v16.ogg",
+   "seconds": 14.93
+  },
+  {
+   "center": 63,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -3,
+   "file": "n63_v1.ogg",
+   "seconds": 13.35
+  },
+  {
+   "center": 63,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -3,
+   "file": "n63_v4.ogg",
+   "seconds": 14.94
+  },
+  {
+   "center": 63,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -3,
+   "file": "n63_v7.ogg",
+   "seconds": 14.92
+  },
+  {
+   "center": 63,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -3,
+   "file": "n63_v9.ogg",
+   "seconds": 14.63
+  },
+  {
+   "center": 63,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -3,
+   "file": "n63_v11.ogg",
+   "seconds": 14.45
+  },
+  {
+   "center": 63,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -3,
+   "file": "n63_v13.ogg",
+   "seconds": 15.52
+  },
+  {
+   "center": 63,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -3,
+   "file": "n63_v14.ogg",
+   "seconds": 15.13
+  },
+  {
+   "center": 63,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -3,
+   "file": "n63_v16.ogg",
+   "seconds": 14.11
+  },
+  {
+   "center": 66,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": 0,
+   "file": "n66_v1.ogg",
+   "seconds": 12.41
+  },
+  {
+   "center": 66,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": 0,
+   "file": "n66_v4.ogg",
+   "seconds": 13.04
+  },
+  {
+   "center": 66,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": 0,
+   "file": "n66_v7.ogg",
+   "seconds": 14.29
+  },
+  {
+   "center": 66,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": 0,
+   "file": "n66_v9.ogg",
+   "seconds": 14.52
+  },
+  {
+   "center": 66,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": 0,
+   "file": "n66_v11.ogg",
+   "seconds": 14.02
+  },
+  {
+   "center": 66,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": 0,
+   "file": "n66_v13.ogg",
+   "seconds": 13.93
+  },
+  {
+   "center": 66,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": 0,
+   "file": "n66_v14.ogg",
+   "seconds": 14.45
+  },
+  {
+   "center": 66,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": 0,
+   "file": "n66_v16.ogg",
+   "seconds": 13.87
+  },
+  {
+   "center": 69,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -4,
+   "file": "n69_v1.ogg",
+   "seconds": 13.19
+  },
+  {
+   "center": 69,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -4,
+   "file": "n69_v4.ogg",
+   "seconds": 13.57
+  },
+  {
+   "center": 69,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -4,
+   "file": "n69_v7.ogg",
+   "seconds": 13.25
+  },
+  {
+   "center": 69,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -4,
+   "file": "n69_v9.ogg",
+   "seconds": 13.31
+  },
+  {
+   "center": 69,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -4,
+   "file": "n69_v11.ogg",
+   "seconds": 13.58
+  },
+  {
+   "center": 69,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -4,
+   "file": "n69_v13.ogg",
+   "seconds": 13.54
+  },
+  {
+   "center": 69,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -4,
+   "file": "n69_v14.ogg",
+   "seconds": 13.46
+  },
+  {
+   "center": 69,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -4,
+   "file": "n69_v16.ogg",
+   "seconds": 14.31
+  },
+  {
+   "center": 72,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -8,
+   "file": "n72_v1.ogg",
+   "seconds": 13.36
+  },
+  {
+   "center": 72,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -8,
+   "file": "n72_v4.ogg",
+   "seconds": 15.13
+  },
+  {
+   "center": 72,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -8,
+   "file": "n72_v7.ogg",
+   "seconds": 15.45
+  },
+  {
+   "center": 72,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -8,
+   "file": "n72_v9.ogg",
+   "seconds": 15.25
+  },
+  {
+   "center": 72,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -8,
+   "file": "n72_v11.ogg",
+   "seconds": 14.1
+  },
+  {
+   "center": 72,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -8,
+   "file": "n72_v13.ogg",
+   "seconds": 14.49
+  },
+  {
+   "center": 72,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -8,
+   "file": "n72_v14.ogg",
+   "seconds": 14.59
+  },
+  {
+   "center": 72,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -8,
+   "file": "n72_v16.ogg",
+   "seconds": 13.73
+  },
+  {
+   "center": 75,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -8,
+   "file": "n75_v1.ogg",
+   "seconds": 12.41
+  },
+  {
+   "center": 75,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -8,
+   "file": "n75_v4.ogg",
+   "seconds": 12.84
+  },
+  {
+   "center": 75,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -8,
+   "file": "n75_v7.ogg",
+   "seconds": 12.42
+  },
+  {
+   "center": 75,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -8,
+   "file": "n75_v9.ogg",
+   "seconds": 12.95
+  },
+  {
+   "center": 75,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -8,
+   "file": "n75_v11.ogg",
+   "seconds": 13.03
+  },
+  {
+   "center": 75,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -8,
+   "file": "n75_v13.ogg",
+   "seconds": 12.46
+  },
+  {
+   "center": 75,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -8,
+   "file": "n75_v14.ogg",
+   "seconds": 12.85
+  },
+  {
+   "center": 75,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -8,
+   "file": "n75_v16.ogg",
+   "seconds": 12.53
+  },
+  {
+   "center": 78,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -5,
+   "file": "n78_v1.ogg",
+   "seconds": 11.1
+  },
+  {
+   "center": 78,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -5,
+   "file": "n78_v4.ogg",
+   "seconds": 11.44
+  },
+  {
+   "center": 78,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -5,
+   "file": "n78_v7.ogg",
+   "seconds": 11.89
+  },
+  {
+   "center": 78,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -5,
+   "file": "n78_v9.ogg",
+   "seconds": 11.58
+  },
+  {
+   "center": 78,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -5,
+   "file": "n78_v11.ogg",
+   "seconds": 11.09
+  },
+  {
+   "center": 78,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -5,
+   "file": "n78_v13.ogg",
+   "seconds": 10.96
+  },
+  {
+   "center": 78,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -5,
+   "file": "n78_v14.ogg",
+   "seconds": 11.41
+  },
+  {
+   "center": 78,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -5,
+   "file": "n78_v16.ogg",
+   "seconds": 11.03
+  },
+  {
+   "center": 81,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -7,
+   "file": "n81_v1.ogg",
+   "seconds": 6.97
+  },
+  {
+   "center": 81,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -7,
+   "file": "n81_v4.ogg",
+   "seconds": 6.87
+  },
+  {
+   "center": 81,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -7,
+   "file": "n81_v7.ogg",
+   "seconds": 10.34
+  },
+  {
+   "center": 81,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -7,
+   "file": "n81_v9.ogg",
+   "seconds": 10.35
+  },
+  {
+   "center": 81,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -7,
+   "file": "n81_v11.ogg",
+   "seconds": 10.18
+  },
+  {
+   "center": 81,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -7,
+   "file": "n81_v13.ogg",
+   "seconds": 9.85
+  },
+  {
+   "center": 81,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -7,
+   "file": "n81_v14.ogg",
+   "seconds": 10.41
+  },
+  {
+   "center": 81,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -7,
+   "file": "n81_v16.ogg",
+   "seconds": 9.98
+  },
+  {
+   "center": 84,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -8,
+   "file": "n84_v1.ogg",
+   "seconds": 5.22
+  },
+  {
+   "center": 84,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -8,
+   "file": "n84_v4.ogg",
+   "seconds": 5.45
+  },
+  {
+   "center": 84,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -8,
+   "file": "n84_v7.ogg",
+   "seconds": 6.16
+  },
+  {
+   "center": 84,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -8,
+   "file": "n84_v9.ogg",
+   "seconds": 5.94
+  },
+  {
+   "center": 84,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -8,
+   "file": "n84_v11.ogg",
+   "seconds": 6.2
+  },
+  {
+   "center": 84,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -8,
+   "file": "n84_v13.ogg",
+   "seconds": 5.97
+  },
+  {
+   "center": 84,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -8,
+   "file": "n84_v14.ogg",
+   "seconds": 6.2
+  },
+  {
+   "center": 84,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -8,
+   "file": "n84_v16.ogg",
+   "seconds": 5.87
+  },
+  {
+   "center": 87,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -12,
+   "file": "n87_v1.ogg",
+   "seconds": 6.91
+  },
+  {
+   "center": 87,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -12,
+   "file": "n87_v4.ogg",
+   "seconds": 6.57
+  },
+  {
+   "center": 87,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -12,
+   "file": "n87_v7.ogg",
+   "seconds": 6.68
+  },
+  {
+   "center": 87,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -12,
+   "file": "n87_v9.ogg",
+   "seconds": 6.6
+  },
+  {
+   "center": 87,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -12,
+   "file": "n87_v11.ogg",
+   "seconds": 6.84
+  },
+  {
+   "center": 87,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -12,
+   "file": "n87_v13.ogg",
+   "seconds": 6.7
+  },
+  {
+   "center": 87,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -12,
+   "file": "n87_v14.ogg",
+   "seconds": 6.5
+  },
+  {
+   "center": 87,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -12,
+   "file": "n87_v16.ogg",
+   "seconds": 6.31
+  },
+  {
+   "center": 90,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -13,
+   "file": "n90_v1.ogg",
+   "seconds": 4.3
+  },
+  {
+   "center": 90,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -13,
+   "file": "n90_v4.ogg",
+   "seconds": 5.54
+  },
+  {
+   "center": 90,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -13,
+   "file": "n90_v7.ogg",
+   "seconds": 6.14
+  },
+  {
+   "center": 90,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -13,
+   "file": "n90_v9.ogg",
+   "seconds": 5.85
+  },
+  {
+   "center": 90,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -13,
+   "file": "n90_v11.ogg",
+   "seconds": 5.98
+  },
+  {
+   "center": 90,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -13,
+   "file": "n90_v13.ogg",
+   "seconds": 5.56
+  },
+  {
+   "center": 90,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -13,
+   "file": "n90_v14.ogg",
+   "seconds": 6.01
+  },
+  {
+   "center": 90,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -13,
+   "file": "n90_v16.ogg",
+   "seconds": 5.8
+  },
+  {
+   "center": 93,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -12,
+   "file": "n93_v1.ogg",
+   "seconds": 5.46
+  },
+  {
+   "center": 93,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -12,
+   "file": "n93_v4.ogg",
+   "seconds": 6.33
+  },
+  {
+   "center": 93,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -12,
+   "file": "n93_v7.ogg",
+   "seconds": 6.71
+  },
+  {
+   "center": 93,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -12,
+   "file": "n93_v9.ogg",
+   "seconds": 6.63
+  },
+  {
+   "center": 93,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -12,
+   "file": "n93_v11.ogg",
+   "seconds": 6.38
+  },
+  {
+   "center": 93,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -12,
+   "file": "n93_v13.ogg",
+   "seconds": 6.4
+  },
+  {
+   "center": 93,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -12,
+   "file": "n93_v14.ogg",
+   "seconds": 6.62
+  },
+  {
+   "center": 93,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -12,
+   "file": "n93_v16.ogg",
+   "seconds": 6.43
+  },
+  {
+   "center": 96,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -17,
+   "file": "n96_v1.ogg",
+   "seconds": 4.14
+  },
+  {
+   "center": 96,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -17,
+   "file": "n96_v4.ogg",
+   "seconds": 4.06
+  },
+  {
+   "center": 96,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -17,
+   "file": "n96_v7.ogg",
+   "seconds": 4.36
+  },
+  {
+   "center": 96,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -17,
+   "file": "n96_v9.ogg",
+   "seconds": 4.09
+  },
+  {
+   "center": 96,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -17,
+   "file": "n96_v11.ogg",
+   "seconds": 4.29
+  },
+  {
+   "center": 96,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -17,
+   "file": "n96_v13.ogg",
+   "seconds": 4.5
+  },
+  {
+   "center": 96,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -17,
+   "file": "n96_v14.ogg",
+   "seconds": 3.92
+  },
+  {
+   "center": 96,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -17,
+   "file": "n96_v16.ogg",
+   "seconds": 4.03
+  },
+  {
+   "center": 99,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -17,
+   "file": "n99_v1.ogg",
+   "seconds": 5.06
+  },
+  {
+   "center": 99,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -17,
+   "file": "n99_v4.ogg",
+   "seconds": 4.83
+  },
+  {
+   "center": 99,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -17,
+   "file": "n99_v7.ogg",
+   "seconds": 4.79
+  },
+  {
+   "center": 99,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -17,
+   "file": "n99_v9.ogg",
+   "seconds": 4.79
+  },
+  {
+   "center": 99,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -17,
+   "file": "n99_v11.ogg",
+   "seconds": 5.07
+  },
+  {
+   "center": 99,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -17,
+   "file": "n99_v13.ogg",
+   "seconds": 4.59
+  },
+  {
+   "center": 99,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -17,
+   "file": "n99_v14.ogg",
+   "seconds": 4.69
+  },
+  {
+   "center": 99,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -17,
+   "file": "n99_v16.ogg",
+   "seconds": 4.92
+  },
+  {
+   "center": 102,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -27,
+   "file": "n102_v1.ogg",
+   "seconds": 4.84
+  },
+  {
+   "center": 102,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -27,
+   "file": "n102_v4.ogg",
+   "seconds": 4.76
+  },
+  {
+   "center": 102,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -27,
+   "file": "n102_v7.ogg",
+   "seconds": 4.61
+  },
+  {
+   "center": 102,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -27,
+   "file": "n102_v9.ogg",
+   "seconds": 4.47
+  },
+  {
+   "center": 102,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -27,
+   "file": "n102_v11.ogg",
+   "seconds": 4.84
+  },
+  {
+   "center": 102,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -27,
+   "file": "n102_v13.ogg",
+   "seconds": 4.65
+  },
+  {
+   "center": 102,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -27,
+   "file": "n102_v14.ogg",
+   "seconds": 4.71
+  },
+  {
+   "center": 102,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -27,
+   "file": "n102_v16.ogg",
+   "seconds": 4.46
+  },
+  {
+   "center": 105,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -38,
+   "file": "n105_v1.ogg",
+   "seconds": 2.63
+  },
+  {
+   "center": 105,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -38,
+   "file": "n105_v4.ogg",
+   "seconds": 3.86
+  },
+  {
+   "center": 105,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -38,
+   "file": "n105_v7.ogg",
+   "seconds": 3.59
+  },
+  {
+   "center": 105,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -38,
+   "file": "n105_v9.ogg",
+   "seconds": 3.66
+  },
+  {
+   "center": 105,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -38,
+   "file": "n105_v11.ogg",
+   "seconds": 3.79
+  },
+  {
+   "center": 105,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -38,
+   "file": "n105_v13.ogg",
+   "seconds": 3.79
+  },
+  {
+   "center": 105,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -38,
+   "file": "n105_v14.ogg",
+   "seconds": 3.47
+  },
+  {
+   "center": 105,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -38,
+   "file": "n105_v16.ogg",
+   "seconds": 3.24
+  },
+  {
+   "center": 108,
+   "layer": 1,
+   "vel": 20,
+   "tune_cents": -38,
+   "file": "n108_v1.ogg",
+   "seconds": 3.1
+  },
+  {
+   "center": 108,
+   "layer": 4,
+   "vel": 40,
+   "tune_cents": -38,
+   "file": "n108_v4.ogg",
+   "seconds": 2.81
+  },
+  {
+   "center": 108,
+   "layer": 7,
+   "vel": 53,
+   "tune_cents": -38,
+   "file": "n108_v7.ogg",
+   "seconds": 3.59
+  },
+  {
+   "center": 108,
+   "layer": 9,
+   "vel": 68,
+   "tune_cents": -38,
+   "file": "n108_v9.ogg",
+   "seconds": 3.84
+  },
+  {
+   "center": 108,
+   "layer": 11,
+   "vel": 84,
+   "tune_cents": -38,
+   "file": "n108_v11.ogg",
+   "seconds": 3.86
+  },
+  {
+   "center": 108,
+   "layer": 13,
+   "vel": 100,
+   "tune_cents": -38,
+   "file": "n108_v13.ogg",
+   "seconds": 3.94
+  },
+  {
+   "center": 108,
+   "layer": 14,
+   "vel": 108,
+   "tune_cents": -38,
+   "file": "n108_v14.ogg",
+   "seconds": 3.99
+  },
+  {
+   "center": 108,
+   "layer": 16,
+   "vel": 124,
+   "tune_cents": -38,
+   "file": "n108_v16.ogg",
+   "seconds": 3.59
+  }
+ ],
+ "release": {
+  "21": "rel21.ogg",
+  "22": "rel22.ogg",
+  "23": "rel23.ogg",
+  "24": "rel24.ogg",
+  "25": "rel25.ogg",
+  "26": "rel26.ogg",
+  "27": "rel27.ogg",
+  "28": "rel28.ogg",
+  "29": "rel29.ogg",
+  "30": "rel30.ogg",
+  "31": "rel31.ogg",
+  "32": "rel32.ogg",
+  "33": "rel33.ogg",
+  "34": "rel34.ogg",
+  "35": "rel35.ogg",
+  "36": "rel36.ogg",
+  "37": "rel37.ogg",
+  "38": "rel38.ogg",
+  "39": "rel39.ogg",
+  "40": "rel40.ogg",
+  "41": "rel41.ogg",
+  "42": "rel42.ogg",
+  "43": "rel43.ogg",
+  "44": "rel44.ogg",
+  "45": "rel45.ogg",
+  "46": "rel46.ogg",
+  "47": "rel47.ogg",
+  "48": "rel48.ogg",
+  "49": "rel49.ogg",
+  "50": "rel50.ogg",
+  "51": "rel51.ogg",
+  "52": "rel52.ogg",
+  "53": "rel53.ogg",
+  "54": "rel54.ogg",
+  "55": "rel55.ogg",
+  "56": "rel56.ogg",
+  "57": "rel57.ogg",
+  "58": "rel58.ogg",
+  "59": "rel59.ogg",
+  "60": "rel60.ogg",
+  "61": "rel61.ogg",
+  "62": "rel62.ogg",
+  "63": "rel63.ogg",
+  "64": "rel64.ogg",
+  "65": "rel65.ogg",
+  "66": "rel66.ogg",
+  "67": "rel67.ogg",
+  "68": "rel68.ogg",
+  "69": "rel69.ogg",
+  "70": "rel70.ogg",
+  "71": "rel71.ogg",
+  "72": "rel72.ogg",
+  "73": "rel73.ogg",
+  "74": "rel74.ogg",
+  "75": "rel75.ogg",
+  "76": "rel76.ogg",
+  "77": "rel77.ogg",
+  "78": "rel78.ogg",
+  "79": "rel79.ogg",
+  "80": "rel80.ogg",
+  "81": "rel81.ogg",
+  "82": "rel82.ogg",
+  "83": "rel83.ogg",
+  "84": "rel84.ogg",
+  "85": "rel85.ogg",
+  "86": "rel86.ogg",
+  "87": "rel87.ogg",
+  "88": "rel88.ogg",
+  "89": "rel89.ogg",
+  "90": "rel90.ogg",
+  "91": "rel91.ogg",
+  "92": "rel92.ogg",
+  "93": "rel93.ogg",
+  "94": "rel94.ogg",
+  "95": "rel95.ogg",
+  "96": "rel96.ogg",
+  "97": "rel97.ogg",
+  "98": "rel98.ogg",
+  "99": "rel99.ogg",
+  "100": "rel100.ogg",
+  "101": "rel101.ogg",
+  "102": "rel102.ogg",
+  "103": "rel103.ogg",
+  "104": "rel104.ogg",
+  "105": "rel105.ogg",
+  "106": "rel106.ogg",
+  "107": "rel107.ogg",
+  "108": "rel108.ogg"
+ }
+}

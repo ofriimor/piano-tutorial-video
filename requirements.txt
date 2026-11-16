@@ -1,12 +1,12 @@
-# System requirement: ffmpeg must be installed and on PATH (https://ffmpeg.org)
-torch>=2.1
-transkun>=2.0
-moduleconf
-soxr
-numpy
-opencv-python
+# System requirement: ffmpeg on PATH (https://ffmpeg.org)
+numpy>=1.24
+openvino>=2024.0
+opencv-python-headless
 pillow
 pretty_midi
 mido
-gradio>=4.0
-# optional fallback engine:  pip install --no-deps basic-pitch onnxruntime librosa resampy
+soundfile
+soxr
+yt-dlp
+# web app (optional):  pip install gradio
+# GPU / original PyTorch engine (optional):  pip install torch transkun moduleconf

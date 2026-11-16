@@ -1,15 +1,19 @@
-"""Audio loading + piano transcription.
+"""Input handling (files and URLs) + piano transcription.
 
 Engines
 -------
-transkun   (default) Transformer + semi-CRF piano transcriber (Yan & Duan, 2024).
-           State of the art on MAESTRO; gives onset, offset, velocity AND sustain/
-           sostenuto/soft pedal.  Weights ship inside the pip package.
-basicpitch (fallback) Spotify Basic Pitch.  Lighter, less accurate on piano, no pedal.
+transkun        (default) transkun v2 (Yan & Duan, 2024), state of the art on MAESTRO:
+                onset, offset, velocity and sustain / soft pedal.  Runs through
+                OpenVINO (piano_tutor.engine): identical notes to the PyTorch model,
+                no torch install needed, ~1.6x faster on CPU.
+transkun-torch  the original PyTorch transkun package (needs `pip install torch transkun`);
+                use with --device cuda on an NVIDIA GPU.
+basicpitch      Spotify Basic Pitch fallback.  Less accurate on piano, no pedal.
 """
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import tempfile
 from dataclasses import dataclass, field
@@ -33,6 +37,46 @@ class Transcription:
     duration: float = 0.0
 
 
+# ----------------------------------------------------------------------------- URLs
+URL_RE = re.compile(r"^(https?://|www\.)", re.I)
+
+
+def is_url(s: str) -> bool:
+    return bool(URL_RE.match(s.strip()))
+
+
+def fetch_url(url: str, out_dir: str) -> tuple[str, str]:
+    """Download the audio of a YouTube (or any yt-dlp supported) link -> (path, title)."""
+    try:
+        import yt_dlp
+    except ImportError as e:
+        raise RuntimeError("Links need yt-dlp:  pip install yt-dlp") from e
+    os.makedirs(out_dir, exist_ok=True)
+    opts = {
+        "format": "bestaudio/best",
+        "noplaylist": True,
+        "quiet": True,
+        "noprogress": True,
+        "no_warnings": True,
+        "outtmpl": os.path.join(out_dir, "%(id)s.%(ext)s"),
+        "retries": 3,
+    }
+    try:
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            info = ydl.extract_info(url, download=True)
+            path = ydl.prepare_filename(info)
+    except Exception as e:  # network blocked, private video, ...
+        msg = str(e)
+        if "403" in msg or "proxy" in msg.lower() or "Tunnel" in msg:
+            raise RuntimeError(
+                "Could not reach the video site from this machine (network blocks it). "
+                "Run the tool on a computer with normal internet access, or download the "
+                "audio yourself and pass the file instead.") from e
+        raise RuntimeError(f"Could not download {url}: {msg}") from e
+    title = (info.get("track") or info.get("title") or "").strip()
+    return path, title
+
+
 # ----------------------------------------------------------------------------- audio
 def load_audio(path: str, sr: int = 44100, channels: int = 2) -> np.ndarray:
     """Decode any audio OR video file with ffmpeg -> float32 array (frames, channels)."""
@@ -43,20 +87,6 @@ def load_audio(path: str, sr: int = 44100, channels: int = 2) -> np.ndarray:
     if audio.size == 0:
         raise ValueError(f"No audio stream found in {path}")
     return audio.copy()
-
-
-def extract_audio_file(path: str, out_wav: str, start: float = 0.0, end: float | None = None,
-                       speed: float = 1.0) -> str:
-    """Write the (optionally trimmed / tempo-changed) soundtrack used in the final video."""
-    cmd = ["ffmpeg", "-y", "-v", "error", "-ss", f"{start:.3f}"]
-    if end is not None:
-        cmd += ["-to", f"{end:.3f}"]
-    cmd += ["-i", path, "-vn", "-ac", "2", "-ar", "44100"]
-    if abs(speed - 1.0) > 1e-6:
-        cmd += ["-af", _atempo_chain(speed)]
-    cmd += [out_wav]
-    subprocess.run(cmd, check=True)
-    return out_wav
 
 
 def _atempo_chain(speed: float) -> str:
@@ -70,43 +100,19 @@ def _atempo_chain(speed: float) -> str:
 
 
 # ----------------------------------------------------------------------------- engines
-_TRANSKUN_MODEL = None
-
-
-def _transkun_model(device: str):
-    global _TRANSKUN_MODEL
-    if _TRANSKUN_MODEL is None:
-        import importlib.resources as ir
-        import moduleconf
-        import torch
-
-        base = ir.files("transkun") / "pretrained"
-        conf_mgr = moduleconf.parseFromFile(str(base / "2.0.conf"))
-        TransKun = conf_mgr["Model"].module.TransKun
-        conf = conf_mgr["Model"].config
-        ckpt = torch.load(str(base / "2.0.pt"), map_location=device, weights_only=False)
-        model = TransKun(conf=conf).to(device)
-        state = ckpt.get("best_state_dict", ckpt.get("state_dict"))
-        model.load_state_dict(state, strict=False)
-        model.eval()
-        _TRANSKUN_MODEL = model
-    return _TRANSKUN_MODEL
-
-
-def _transcribe_transkun(audio_path: str, device: str, progress=None) -> Transcription:
-    import torch
-    torch.set_grad_enabled(False)
-    try:
-        torch.set_num_threads(max(1, os.cpu_count() or 1))
-    except Exception:
-        pass
-    model = _transkun_model(device)
-    audio = load_audio(audio_path, sr=model.fs, channels=2)
+def _transcribe_transkun(audio_path: str, precision: str = "f32", progress=None) -> Transcription:
+    from .engine import get_model
+    audio = load_audio(audio_path, sr=44100, channels=2)
     if progress:
-        progress(0.15, "Listening to every note (transkun)...")
-    x = torch.from_numpy(audio).to(device)
-    est = model.transcribe(x, discardSecondHalf=False)
+        progress(0.05, "Listening to every note...")
+    model = get_model(precision)
+    est = model.transcribe(audio, progress=(lambda f: progress(0.05 + 0.25 * f,
+                                                              f"Listening to every note {int(100 * f)}%"))
+                           if progress else None)
+    return _from_events(est, len(audio) / 44100)
 
+
+def _from_events(est, duration) -> Transcription:
     notes, pedals = [], {}
     for n in est:
         if n.pitch > 0:
@@ -117,7 +123,25 @@ def _transcribe_transkun(audio_path: str, device: str, progress=None) -> Transcr
             pedals.setdefault(-int(n.pitch), []).append((float(n.start), float(n.end)))
     for k in pedals:
         pedals[k].sort()
-    return Transcription(notes, pedals, duration=len(audio) / model.fs)
+    return Transcription(notes, pedals, duration=duration)
+
+
+def _transcribe_transkun_torch(audio_path: str, device: str, progress=None) -> Transcription:
+    import importlib.resources as ir
+    import moduleconf
+    import torch
+    torch.set_grad_enabled(False)
+    base = ir.files("transkun") / "pretrained"
+    conf_mgr = moduleconf.parseFromFile(str(base / "2.0.conf"))
+    model = conf_mgr["Model"].module.TransKun(conf=conf_mgr["Model"].config).to(device)
+    ckpt = torch.load(str(base / "2.0.pt"), map_location=device, weights_only=False)
+    model.load_state_dict(ckpt.get("best_state_dict", ckpt.get("state_dict")), strict=False)
+    model.eval()
+    audio = load_audio(audio_path, sr=model.fs, channels=2)
+    if progress:
+        progress(0.15, "Listening to every note (torch)...")
+    est = model.transcribe(torch.from_numpy(audio).to(device), discardSecondHalf=False)
+    return _from_events(est, len(audio) / model.fs)
 
 
 def _transcribe_basicpitch(audio_path: str, progress=None) -> Transcription:
@@ -150,7 +174,8 @@ def read_midi(path: str) -> Transcription:
     for inst in pm.instruments:
         if inst.is_drum:
             continue
-        notes += [Note(n.pitch, n.start, n.end, n.velocity) for n in inst.notes
+        hand = "L" if "left" in (inst.name or "").lower() else "R"
+        notes += [Note(n.pitch, n.start, n.end, n.velocity, hand) for n in inst.notes
                   if 21 <= n.pitch <= 108]
         for cc_num in (64, 66, 67):
             on = None
@@ -162,15 +187,19 @@ def read_midi(path: str) -> Transcription:
                     pedals.setdefault(cc_num, []).append((on, cc.time)); on = None
             if on is not None:
                 pedals.setdefault(cc_num, []).append((on, pm.get_end_time()))
+    for k in pedals:                       # both hand tracks carry the same pedal: dedupe
+        pedals[k] = sorted(set(pedals[k]))
     return Transcription(notes, pedals, duration=pm.get_end_time())
 
 
-def transcribe(path: str, engine: str = "transkun", device: str = "cpu",
+def transcribe(path: str, engine: str = "transkun", device: str = "cpu", precision: str = "f32",
                progress=None) -> Transcription:
     if path.lower().endswith((".mid", ".midi")):
         tr = read_midi(path)
     elif engine == "transkun":
-        tr = _transcribe_transkun(path, device, progress)
+        tr = _transcribe_transkun(path, precision, progress)
+    elif engine == "transkun-torch":
+        tr = _transcribe_transkun_torch(path, device, progress)
     elif engine == "basicpitch":
         tr = _transcribe_basicpitch(path, progress)
     else:

@@ -4,4 +4,6 @@ output/
 out/
 *.mp4
 *.m4a
+*.wav
 .venv/
+_download/

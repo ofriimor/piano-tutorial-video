@@ -49,8 +49,8 @@ class RenderOptions:
     flats: bool = False
     key_range: str = "full"         # full (88 keys) | auto (zoom to the notes used)
     title: str = ""
-    crf: int = 18
-    preset: str = "veryfast"
+    crf: int = 20
+    preset: str = "ultrafast"
     particles: bool = True
 
 
@@ -120,7 +120,8 @@ def _round_rect(img, x0, y0, x1, y1, r, color):
 
 
 def _shade(c, f):
-    return tuple(int(np.clip(v * f, 0, 255)) for v in c)
+    return (min(255, max(0, int(c[0] * f))), min(255, max(0, int(c[1] * f))),
+            min(255, max(0, int(c[2] * f))))
 
 
 def _mix(c, d, t):
@@ -169,8 +170,109 @@ def _key_range(tr: Transcription, mode: str):
     return lo, hi
 
 
+def _timeline(tr: Transcription, opt: RenderOptions):
+    sp = opt.speed
+    first = min((n.start for n in tr.notes), default=0.0) / sp
+    last = max((n.end for n in tr.notes), default=tr.duration) / sp
+    lead = max(0.0, opt.lookahead + 1.0 - first)   # silence before music so notes can fall in
+    total = lead + max(last, tr.duration / sp) + 1.5
+    return lead, total, int(math.ceil(total * opt.fps))
+
+
+def _x264(opt: RenderOptions, threads: int = 0):
+    args = ["-c:v", "libx264", "-preset", opt.preset, "-crf", str(opt.crf), "-pix_fmt", "yuv420p",
+            "-colorspace", "smpte170m", "-color_primaries", "smpte170m",
+            "-color_trc", "smpte170m", "-color_range", "tv"]
+    if threads:
+        args += ["-threads", str(threads)]
+    return args
+
+
 def render_video(tr: Transcription, audio_path: str | None, out_path: str,
-                 opt: RenderOptions = RenderOptions(), progress=None) -> str:
+                 opt: RenderOptions = RenderOptions(), progress=None,
+                 audio_prepared: bool = False, workers: int = 0) -> str:
+    """Render the tutorial.  audio_prepared=True means audio_path is already at the video's
+    tempo (e.g. the synthesized piano), so it is only delayed, never time-stretched.
+
+    On machines with 4+ cores the video is split into chunks rendered in parallel
+    (each chunk is its own x264 encode) and joined losslessly."""
+    lead, total, n_frames = _timeline(tr, opt)
+    sp = opt.speed
+    tmp_audio = None
+    if audio_path:
+        tmp_audio = out_path + ".audio.m4a"
+        af = [f"adelay={int(round(lead * 1000))}:all=1"]
+        if abs(sp - 1) > 1e-6 and not audio_prepared:
+            af.insert(0, _atempo_chain(sp))
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", audio_path, "-vn", "-ac", "2",
+                        "-ar", "48000", "-af", ",".join(af), "-c:a", "aac", "-b:a", "256k",
+                        tmp_audio], check=True)
+    cpu = os.cpu_count() or 1
+    if not workers:
+        workers = max(1, min(8, cpu // 2)) if cpu >= 4 and n_frames > 20 * opt.fps else 1
+    if os.name == "nt":
+        workers = 1
+    try:
+        if workers == 1:
+            cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "yuv420p",
+                   "-s", f"{opt.width}x{opt.height}", "-r", str(opt.fps), "-i", "-"]
+            if tmp_audio:
+                cmd += ["-i", tmp_audio, "-c:a", "copy"]
+            cmd += _x264(opt) + ["-movflags", "+faststart", "-t", f"{total:.3f}", out_path]
+            _render_range(tr, cmd, opt, 0, n_frames, progress)
+        else:
+            _render_parallel(tr, tmp_audio, out_path, opt, n_frames, total, workers, progress)
+    finally:
+        if tmp_audio and os.path.exists(tmp_audio):
+            os.remove(tmp_audio)
+    return out_path
+
+
+def _render_parallel(tr, tmp_audio, out_path, opt, n_frames, total, workers, progress):
+    import multiprocessing as mp
+    import tempfile
+    import time
+    ctx = mp.get_context("fork")
+    n_chunks = workers
+    bounds = [round(i * n_frames / n_chunks) for i in range(n_chunks + 1)]
+    tdir = tempfile.mkdtemp(prefix="pt_chunks_")
+    counter = ctx.Value("i", 0)
+    threads = max(1, (os.cpu_count() or 2) // workers)
+    procs, parts = [], []
+    for k in range(n_chunks):
+        part = os.path.join(tdir, f"part{k:03d}.mp4")
+        parts.append(part)
+        cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "yuv420p",
+               "-s", f"{opt.width}x{opt.height}", "-r", str(opt.fps), "-i", "-"]
+        cmd += _x264(opt, threads) + [part]
+        p = ctx.Process(target=_render_range,
+                        args=(tr, cmd, opt, bounds[k], bounds[k + 1], None, counter))
+        p.start()
+        procs.append(p)
+    while any(p.is_alive() for p in procs):
+        time.sleep(0.5)
+        if progress:
+            f = counter.value / n_frames
+            progress(f, f"Rendering video {int(100 * f)}%")
+    for p in procs:
+        p.join()
+        if p.exitcode != 0:
+            raise RuntimeError("a render worker failed")
+    lst = os.path.join(tdir, "list.txt")
+    with open(lst, "w") as fh:
+        fh.writelines(f"file '{q}'\n" for q in parts)
+    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst]
+    if tmp_audio:
+        cmd += ["-i", tmp_audio, "-map", "0:v", "-map", "1:a", "-c:a", "copy"]
+    cmd += ["-c:v", "copy", "-movflags", "+faststart", "-t", f"{total:.3f}", out_path]
+    subprocess.run(cmd, check=True)
+    for q in parts + [lst]:
+        os.remove(q)
+    os.rmdir(tdir)
+
+
+def _render_range(tr: Transcription, cmd, opt: RenderOptions, f_start: int, f_end: int,
+                  progress=None, counter=None):
     W, H, fps = opt.width, opt.height, opt.fps
     S = H / 1080.0                                   # global scale factor
     theme = THEMES.get(opt.theme, THEMES["classic"])
@@ -181,11 +283,7 @@ def render_video(tr: Transcription, audio_path: str | None, out_path: str,
     # ---------------------------------------------------------------- timing
     sp = opt.speed
     notes = sorted(tr.notes, key=lambda n: n.start)
-    first = notes[0].start / sp if notes else 0.0
-    last = max((n.end for n in notes), default=tr.duration) / sp
-    lead = max(0.0, opt.lookahead + 1.0 - first)   # silence before music so notes can fall in
-    total = lead + max(last, tr.duration / sp) + 1.5
-    n_frames = int(math.ceil(total * fps))
+    lead, total, n_frames = _timeline(tr, opt)
 
     starts = np.array([n.start / sp + lead for n in notes])
     ends = np.array([n.end / sp + lead for n in notes])
@@ -290,33 +388,18 @@ def render_video(tr: Transcription, audio_path: str | None, out_path: str,
 
     music_len = total - lead - 1.5
 
-    # ---------------------------------------------------------------- audio track
-    tmp_audio = None
-    if audio_path:
-        tmp_audio = out_path + ".audio.m4a"
-        af = [f"adelay={int(lead * 1000)}:all=1"]
-        if abs(sp - 1) > 1e-6:
-            af.insert(0, _atempo_chain(sp))
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", audio_path, "-vn", "-ac", "2",
-                        "-ar", "44100", "-af", ",".join(af), "-c:a", "aac", "-b:a", "192k",
-                        tmp_audio], check=True)
-
-    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24",
-           "-s", f"{W}x{H}", "-r", str(fps), "-i", "-"]
-    if tmp_audio:
-        cmd += ["-i", tmp_audio, "-c:a", "copy"]
-    cmd += ["-c:v", "libx264", "-preset", opt.preset, "-crf", str(opt.crf),
-            "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-t", f"{total:.3f}", out_path]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 
-    rng = np.random.default_rng(7)
     parts = []                                            # [x, y, vx, vy, life, b, g, r]
     kb_y = H - kb_h
+    frame = np.empty_like(bg)
+    warm = int(0.9 * fps)            # simulate a little before f_start so particles carry over
 
     try:
-        for fi in range(n_frames):
+        for fi in range(max(0, f_start - warm), f_end):
             t = fi / fps
-            frame = bg.copy()
+            rng = np.random.default_rng(fi * 7919 + 7)
+            np.copyto(frame, bg)
             notes_area = frame[:y_hit]
 
             # ---- visible notes
@@ -445,17 +528,20 @@ def render_video(tr: Transcription, audio_path: str | None, out_path: str,
                 _blit(frame, title_big, (W - title_big[1].shape[1]) // 2,
                       int(H * 0.33), op)
 
-            proc.stdin.write(frame.tobytes())
+            if fi < f_start:
+                continue
+            # BT.601 limited-range I420, done by OpenCV (multi-threaded, ~4x faster than swscale)
+            proc.stdin.write(memoryview(cv2.cvtColor(frame, cv2.COLOR_BGR2YUV_I420)))
+            if counter is not None and fi % 10 == 0:
+                with counter.get_lock():
+                    counter.value += 10
             if progress and fi % max(1, fps) == 0:
                 progress(fi / n_frames, f"Rendering video {int(100 * fi / n_frames)}%")
     finally:
         proc.stdin.close()
         proc.wait()
-        if tmp_audio and os.path.exists(tmp_audio):
-            os.remove(tmp_audio)
     if proc.returncode != 0:
         raise RuntimeError("ffmpeg failed while encoding the video")
-    return out_path
 
 
 def _draw_keyboard(kb: Keyboard, W: int, kb_h: int, names, S) -> np.ndarray:
